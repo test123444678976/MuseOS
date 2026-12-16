@@ -11,7 +11,7 @@ impl ExeCompat {
     pub fn run_exe(path: &str) -> Result<String, String> {
         let buf = std::fs::read(path).map_err(|e| e.to_string())?;
         match goblin::Object::parse(&buf) {
-            Ok(goblin::Object::PE(pe)) => Ok(format!("PE OK! Entry: 0x{:x} | DLLs: {:?}", pe.header.coff_header.entry_point(), pe.libraries)),
+            Ok(goblin::Object::PE(pe)) => Ok(format!("PE OK! Entry: 0x{:x} | DLLs: {:?}", pe.entry, pe.libraries)),
             _ => Err("Não é .exe válido".into()),
         }
     }
